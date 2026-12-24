@@ -39,7 +39,7 @@ jobs:
 
   test:
     name: Ejecutar código Karate
-    needs: dev
+    needs: build
     runs-on: ubuntu-latest
 
     steps:
@@ -91,7 +91,7 @@ jobs:
           name: Release v1.0.${{ github.run_number }}
           body: "Artefacto validado por pruebas automatizadas de Karate."
           files: dist/KarateJava_1-1.0-SNAPSHOT.jar
-            
+
   deploy:
     name: Desplegar aplicación
     needs: release
