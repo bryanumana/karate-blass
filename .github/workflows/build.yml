@@ -1,0 +1,33 @@
+name: Build Java
+run-name: Build
+
+on:
+  workflow_call:
+
+jobs:
+  build:
+    name: Build y empaquetado JAVA
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v6
+
+      - name: Configurar Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'maven'
+
+      - name: Dar permisos a Maven Wrapper
+        run: chmod +x ./mvnw
+
+      - name: Empaquetar aplicación (.jar)
+        run: ./mvnw clean package -DskipTests
+
+      - name: Subir artefacto (.jar)
+        uses: actions/upload-artifact@v7
+        with:
+          name: app-jar
+          path: target/KarateJava_1-1.0-SNAPSHOT.jar
+          retention-days: 3

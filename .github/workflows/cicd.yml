@@ -1,0 +1,32 @@
+name: CI/CD API
+run-name: CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+
+  test:
+    needs: build
+    uses: ./.github/workflows/test.yml
+
+  sonarqube:
+    needs: test
+    uses: ./.github/workflows/sonarqube.yml
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+  release:
+    needs: sonarqube
+    uses: ./.github/workflows/release.yml
+
+  deploy:
+    needs: release
+    uses: ./.github/workflows/deploy.yml

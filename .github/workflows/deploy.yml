@@ -1,0 +1,25 @@
+name: Deploy Docker
+run-name: Deploy
+
+on:
+  workflow_call:
+
+jobs:
+  deploy:
+    name: Desplegar en contenedor Docker
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar repositorio (para leer el Dockerfile)
+        uses: actions/checkout@v6
+
+      - name: Descargar artefacto (.jar)
+        uses: actions/download-artifact@v5
+        with:
+          name: app-jar
+          path: target/
+
+      - name: Construir imagen Docker
+        run: docker build -t karate-hello:1.0 .
+
+      - name: Ejecutar contenedor Docker
+        run: docker run --rm karate-hello:1.0
