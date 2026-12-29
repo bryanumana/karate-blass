@@ -74,7 +74,7 @@
 #        retention-days: 3
 #
 #  sonarqube:
-#    name: Análisis de calidad SonarQube.yml
+#    name: Análisis de calidad sonarqube.yml
 #    needs: test
 #    runs-on: ubuntu-latest
 #    steps:
@@ -93,7 +93,7 @@
 #      - name: Dar permisos a Maven Wrapper
 #        run: chmod +x ./mvnw
 #
-#      - name: Analizar código con SonarQube.yml Cloud
+#      - name: Analizar código con sonarqube.yml Cloud
 #        env:
 #          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 #        run: >
